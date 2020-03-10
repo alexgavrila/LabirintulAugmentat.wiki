@@ -1,0 +1,63 @@
+@startuml "Entities & Components"
+
+class Player << (E,Orange) Entity >> {
+    ==Attributes==
+    - state
+    - position
+    - direction
+    - character
+}
+
+class Labyrinth << (E,Orange) Entity >> {
+    
+}
+
+class Wallet << (E,Orange) Entity >> {
+    ==Attributes==
+    - numberOfCoins
+}
+
+class Shop << (E,Orange) Entity >> {
+
+}
+
+class Wall << (C, GreenYellow) Component >> {
+    ==Attributes==
+    - position
+    - direction
+}
+
+class Exit << (C, GreenYellow) Component >> {
+    ==Attributes==
+    - position
+}
+
+class Coin << (C, GreenYellow) Component >> {
+    ==Attributes==
+    - type
+    - position
+}
+
+class VoiceControl << (C, GreenYellow) Component >> {
+    ==Attributes==
+    - state
+    - detectedAction
+}
+
+class Level << (C, GreenYellow) Component >> {
+    ==Attributes==
+    - difficulty
+    - labyrinthMatrix
+    - time
+}
+
+Labyrinth "1" o-- "*" Wall
+Labyrinth "1" -- "1" Exit
+Labyrinth "1" o-- "*" Level
+Player "1" -- "1" Wallet
+Player -- Labyrinth : solves
+Player -right- VoiceControl
+Wallet "1" o-- "0..*" Coin
+Wallet -left- Shop : connected to
+
+@enduml
